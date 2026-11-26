@@ -59,7 +59,7 @@ function cerrarMenu() {
 </template>
 
 <style scoped>
-/* ===== estilo movil ===== */
+/*estilo movil*/
 .navbar {
   position: sticky;
   top: 0;

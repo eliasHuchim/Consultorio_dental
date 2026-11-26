@@ -1,13 +1,16 @@
 <script setup>
 import AppNavbar from './components/layout/AppNavbar.vue'
+import HeroCarousel from './components/home/HeroCarousel.vue' 
 
-const secciones = ['inicio', 'servicios', 'nosotros', 'contacto']
+const secciones = ['servicios', 'nosotros', 'contacto']
 </script>
 
 <template>
   <AppNavbar />
 
+
   <main>
+    <HeroCarousel id="inicio" />
     <section
       v-for="seccion in secciones"
       :key="seccion"

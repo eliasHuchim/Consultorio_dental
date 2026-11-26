@@ -1,20 +1,32 @@
 <script setup>
-const nombreConsultorio = 'Consultorio Dental pascal'
+import AppNavbar from './components/layout/AppNavbar.vue'
+
+const secciones = ['inicio', 'servicios', 'nosotros', 'contacto']
 </script>
 
 <template>
-  <main class="contenedor">
-    <h1>{{ nombreConsultorio }}</h1>
-    <p>Sitio en construcción.</p>
+  <AppNavbar />
+
+  <main>
+    <section
+      v-for="seccion in secciones"
+      :key="seccion"
+      :id="seccion"
+      class="seccion-temporal"
+    >
+      <h2>{{ seccion }}</h2>
+    </section>
   </main>
 </template>
 
 <style scoped>
-.contenedor {
+.seccion-temporal {
+  min-height: 100vh;
   padding: 2rem;
+  text-transform: capitalize;
 }
 
-h1 {
-  color: var(--color-primario);
+.seccion-temporal:nth-child(even) {
+  background-color: #f1f5f9;
 }
 </style>

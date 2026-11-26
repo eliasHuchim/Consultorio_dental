@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Variables de diseño */
+:root {
+  --color-primario: #0e7490;
+  --color-texto: #1f2937;
+  --color-fondo: #ffffff;
+  --fuente-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 3. Estilos base */
+body {
+  font-family: var(--fuente-base);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

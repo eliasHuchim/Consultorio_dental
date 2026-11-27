@@ -1,37 +1,38 @@
 <script setup>
 import AppNavbar from './components/layout/AppNavbar.vue'
 import HeroCarousel from './components/home/HeroCarousel.vue'
-import LinksContact from './components/home/LinksContact.vue'
+import ContactLinks from './components/home/ContactLinks.vue'
 
-const secciones = ['servicios', 'nosotros', 'contacto']
+// Los valores se quedan en español porque son los id que aparecen en la URL (#servicios)
+const sections = ['servicios', 'nosotros', 'contacto']
 </script>
 
 <template>
   <AppNavbar />
 
-
   <main>
     <HeroCarousel id="inicio" />
-  <LinksContact />
+    <ContactLinks />
+
     <section
-      v-for="seccion in secciones"
-      :key="seccion"
-      :id="seccion"
-      class="seccion-temporal"
+      v-for="section in sections"
+      :key="section"
+      :id="section"
+      class="temp-section"
     >
-      <h2>{{ seccion }}</h2>
+      <h2>{{ section }}</h2>
     </section>
   </main>
 </template>
 
 <style scoped>
-.seccion-temporal {
+.temp-section {
   min-height: 100vh;
   padding: 2rem;
   text-transform: capitalize;
 }
 
-.seccion-temporal:nth-child(even) {
+.temp-section:nth-child(even) {
   background-color: #f1f5f9;
 }
 </style>

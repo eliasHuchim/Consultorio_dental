@@ -5,23 +5,23 @@ import banner3 from '../assets/banners/banner3.jpg'
 export const banners = [
   {
     id: 1,
-    imagen: banner1,
+    image: banner1,
     alt: 'prueba de banner 1',
-    titulo: 'prueba',
-    texto: 'Atencion a toda la familia.',
+    title: 'prueba',
+    text: 'Atencion a toda la familia.',
   },
   {
     id: 2,
-    imagen: banner2,
+    image: banner2,
     alt: 'prueba de banner 2',
-    titulo: 'prueba',
-    texto: 'prueba de texto',
+    title: 'prueba',
+    text: 'prueba de texto',
   },
   {
     id: 3,
-    imagen: banner3,
+    image: banner3,
     alt: 'prueba de banner 3',
-    titulo: 'prueba',
-    texto: 'prueba de texto',
+    title: 'prueba',
+    text: 'prueba de texto',
   },
 ]

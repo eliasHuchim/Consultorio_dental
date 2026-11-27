@@ -6,20 +6,20 @@
   padding: 0;
 }
 
-/*Variables de diseño */
+/* Variables de diseño */
 :root {
-  --color-primario-oscuro: #155e75;
-  --color-primario: #0e7490;
-  --color-texto: #1f2937;
-  --color-fondo: #ffffff;
-  --fuente-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-primary: #0e7490;
+  --color-primary-dark: #155e75;
+  --color-text: #1f2937;
+  --color-background: #ffffff;
+  --font-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/*Estilos base */
+/* Estilos base */
 body {
-  font-family: var(--fuente-base);
-  color: var(--color-texto);
-  background-color: var(--color-fondo);
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
   line-height: 1.6;
 }
 

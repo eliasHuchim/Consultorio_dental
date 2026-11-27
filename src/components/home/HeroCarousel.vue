@@ -2,101 +2,101 @@
 import { ref } from 'vue'
 import { banners } from '../../data/banners.js'
 
-const indiceActual = ref(0)
+const currentIndex = ref(0)
 
-function siguiente() {
-  indiceActual.value = (indiceActual.value + 1) % banners.length
+function next() {
+  currentIndex.value = (currentIndex.value + 1) % banners.length
 }
 
-function anterior() {
-  indiceActual.value = (indiceActual.value - 1 + banners.length) % banners.length
+function prev() {
+  currentIndex.value = (currentIndex.value - 1 + banners.length) % banners.length
 }
 
-function irA(indice) {
-  indiceActual.value = indice
+function goTo(index) {
+  currentIndex.value = index
 }
 </script>
 
 <template>
-  <section class="carrusel" aria-roledescription="carrusel" aria-label="Presentación del consultorio">
-    <div class="carrusel__pista">
+  <section class="carousel" aria-roledescription="carrusel" aria-label="Presentación del consultorio">
+    <div class="carousel__track">
       <article
-        v-for="(banner, indice) in banners"
+        v-for="(banner, index) in banners"
         :key="banner.id"
-        class="carrusel__slide"
-        :class="{ 'carrusel__slide--activo': indice === indiceActual }"
-        :aria-hidden="indice !== indiceActual"
+        class="carousel__slide"
+        :class="{ 'carousel__slide--active': index === currentIndex }"
+        :aria-hidden="index !== currentIndex"
       >
-        <img :src="banner.imagen" :alt="banner.alt" class="carrusel__imagen" />
+        <img :src="banner.image" :alt="banner.alt" class="carousel__image" />
 
-        <div class="carrusel__contenido">
-          <h2 class="carrusel__titulo">{{ banner.titulo }}</h2>
-          <p class="carrusel__texto">{{ banner.texto }}</p>
+        <div class="carousel__content">
+          <h2 class="carousel__title">{{ banner.title }}</h2>
+          <p class="carousel__text">{{ banner.text }}</p>
         </div>
       </article>
     </div>
 
     <button
       type="button"
-      class="carrusel__flecha carrusel__flecha--anterior"
+      class="carousel__arrow carousel__arrow--prev"
       aria-label="Imagen anterior"
-      @click="anterior"
+      @click="prev"
     >‹</button>
 
     <button
       type="button"
-      class="carrusel__flecha carrusel__flecha--siguiente"
+      class="carousel__arrow carousel__arrow--next"
       aria-label="Imagen siguiente"
-      @click="siguiente"
+      @click="next"
     >›</button>
 
-    <div class="carrusel__indicadores">
+    <div class="carousel__indicators">
       <button
-        v-for="(banner, indice) in banners"
+        v-for="(banner, index) in banners"
         :key="banner.id"
         type="button"
-        class="carrusel__punto"
-        :class="{ 'carrusel__punto--activo': indice === indiceActual }"
-        :aria-label="`Ir a la imagen ${indice + 1}`"
-        :aria-current="indice === indiceActual"
-        @click="irA(indice)"
+        class="carousel__dot"
+        :class="{ 'carousel__dot--active': index === currentIndex }"
+        :aria-label="`Ir a la imagen ${index + 1}`"
+        :aria-current="index === currentIndex"
+        @click="goTo(index)"
       ></button>
     </div>
   </section>
 </template>
 
 <style scoped>
-    /*movil*/
-.carrusel {
+/* movil */
+.carousel {
   position: relative;
   overflow: hidden;
   background-color: #0f172a;
 }
 
-.carrusel__pista {
+.carousel__track {
   position: relative;
   aspect-ratio: 4 / 3;
-  max-height: 80vh;
+  width: 100%;
 }
 
-.carrusel__slide {
+.carousel__slide {
   position: absolute;
   inset: 0;
   opacity: 0;
   transition: opacity 0.8s ease;
 }
 
-.carrusel__slide--activo {
+.carousel__slide--active {
   opacity: 1;
 }
 
-.carrusel__imagen {
+.carousel__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.carrusel__contenido {
+.carousel__content {
   position: absolute;
   inset: 0;
   display: flex;
@@ -108,18 +108,18 @@ function irA(indice) {
   background: linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 60%);
 }
 
-.carrusel__titulo {
+.carousel__title {
   font-size: clamp(1.5rem, 5vw, 3rem);
   line-height: 1.2;
 }
 
-.carrusel__texto {
+.carousel__text {
   font-size: clamp(1rem, 2.5vw, 1.25rem);
   max-width: 40ch;
 }
 
-/* Flechas del carusel*/
-.carrusel__flecha {
+/* Flechas del carrusel */
+.carousel__arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -128,27 +128,27 @@ function irA(indice) {
   border: none;
   border-radius: 50%;
   background-color: rgb(255 255 255 / 0.8);
-  color: var(--color-texto);
+  color: var(--color-text);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
-.carrusel__flecha:hover {
+.carousel__arrow:hover {
   background-color: #fff;
 }
 
-.carrusel__flecha--anterior {
+.carousel__arrow--prev {
   left: 1rem;
 }
 
-.carrusel__flecha--siguiente {
+.carousel__arrow--next {
   right: 1rem;
 }
 
 /* Indicadores */
-.carrusel__indicadores {
+.carousel__indicators {
   position: absolute;
   bottom: 1.25rem;
   left: 50%;
@@ -157,7 +157,7 @@ function irA(indice) {
   gap: 0.5rem;
 }
 
-.carrusel__punto {
+.carousel__dot {
   width: 0.75rem;
   height: 0.75rem;
   border: 2px solid #fff;
@@ -167,27 +167,27 @@ function irA(indice) {
   transition: background-color 0.3s, transform 0.3s;
 }
 
-.carrusel__punto--activo {
+.carousel__dot--active {
   background-color: #fff;
   transform: scale(1.2);
 }
 
-/* como se ve en tablets y en pc con pantallas medianas*/
+/* como se ve en tablets y en pc con pantallas medianas */
 @media (min-width: 768px) {
-  .carrusel__pista {
+  .carousel__track {
     aspect-ratio: 16 / 9;
   }
 
-  .carrusel__contenido {
+  .carousel__content {
     justify-content: center;
     padding: 3rem 5rem;
     background: linear-gradient(to right, rgb(0 0 0 / 0.65), transparent 70%);
   }
 }
 
-/*para escritorios grandes(osea pantallas grandes pues)*/
+/* para escritorios grandes (pantallas grandes) */
 @media (min-width: 1200px) {
-  .carrusel__pista {
+  .carousel__track {
     aspect-ratio: 21 / 9;
   }
 }

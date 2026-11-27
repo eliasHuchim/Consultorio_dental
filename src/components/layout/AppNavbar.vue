@@ -1,56 +1,56 @@
 <script setup>
 import { ref } from 'vue'
 
-const menuAbierto = ref(false)
+const isMenuOpen = ref(false)
 
-const enlaces = [
-  { texto: 'Inicio', href: '#inicio' },
-  { texto: 'Servicios', href: '#servicios' },
-  { texto: 'Nosotros', href: '#nosotros' },
-  { texto: 'Contacto', href: '#contacto' },
+const links = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Nosotros', href: '#nosotros' },
+  { label: 'Contacto', href: '#contacto' },
 ]
 
-function alternarMenu() {
-  menuAbierto.value = !menuAbierto.value
+function toggleMenu() {
+  isMenuOpen.value = !isMenuOpen.value
 }
 
-function cerrarMenu() {
-  menuAbierto.value = false
+function closeMenu() {
+  isMenuOpen.value = false
 }
 </script>
 
 <template>
   <header class="navbar">
-    <div class="navbar__contenedor">
-      <a href="#inicio" class="navbar__marca">Consultorio Dental</a>
+    <div class="navbar__container">
+      <a href="#inicio" class="navbar__brand">Consultorio Dental</a>
 
       <button
         type="button"
         class="navbar__toggle"
-        :aria-expanded="menuAbierto"
-        aria-controls="menu-principal"
-        :aria-label="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
-        @click="alternarMenu"
+        :aria-expanded="isMenuOpen"
+        aria-controls="main-menu"
+        :aria-label="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+        @click="toggleMenu"
       >
-        <span class="navbar__barra"></span>
-        <span class="navbar__barra"></span>
-        <span class="navbar__barra"></span>
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
+        <span class="navbar__bar"></span>
       </button>
 
       <nav
-        id="menu-principal"
+        id="main-menu"
         class="navbar__menu"
-        :class="{ 'navbar__menu--abierto': menuAbierto }"
+        :class="{ 'navbar__menu--open': isMenuOpen }"
       >
-        <ul class="navbar__lista">
-          <li v-for="enlace in enlaces" :key="enlace.href">
-            <a :href="enlace.href" class="navbar__enlace" @click="cerrarMenu">
-              {{ enlace.texto }}
+        <ul class="navbar__list">
+          <li v-for="link in links" :key="link.href">
+            <a :href="link.href" class="navbar__link" @click="closeMenu">
+              {{ link.label }}
             </a>
           </li>
         </ul>
 
-        <a href="#contacto" class="navbar__cta" @click="cerrarMenu">
+        <a href="#contacto" class="navbar__cta" @click="closeMenu">
           Agenda tu cita
         </a>
       </nav>
@@ -59,16 +59,16 @@ function cerrarMenu() {
 </template>
 
 <style scoped>
-/*estilo movil*/
+/* estilo movil */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-fondo);
+  background-color: var(--color-background);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
 }
 
-.navbar__contenedor {
+.navbar__container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1rem 1.5rem;
@@ -78,10 +78,10 @@ function cerrarMenu() {
   justify-content: space-between;
 }
 
-.navbar__marca {
+.navbar__brand {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-primario);
+  color: var(--color-primary);
   text-decoration: none;
 }
 
@@ -95,10 +95,10 @@ function cerrarMenu() {
   cursor: pointer;
 }
 
-.navbar__barra {
+.navbar__bar {
   width: 24px;
   height: 3px;
-  background-color: var(--color-texto);
+  background-color: var(--color-text);
   border-radius: 2px;
 }
 
@@ -110,33 +110,33 @@ function cerrarMenu() {
   padding-top: 1rem;
 }
 
-.navbar__menu--abierto {
+.navbar__menu--open {
   display: flex;
 }
 
-.navbar__lista {
+.navbar__list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.navbar__enlace {
+.navbar__link {
   display: block;
   padding: 0.5rem 0;
-  color: var(--color-texto);
+  color: var(--color-text);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
 }
 
-.navbar__enlace:hover {
-  color: var(--color-primario);
+.navbar__link:hover {
+  color: var(--color-primary);
 }
 
 .navbar__cta {
   padding: 0.75rem 1.25rem;
-  background-color: var(--color-primario);
+  background-color: var(--color-primary);
   color: #fff;
   text-align: center;
   text-decoration: none;
@@ -146,7 +146,7 @@ function cerrarMenu() {
 }
 
 .navbar__cta:hover {
-  background-color: var(--color-primario-oscuro);
+  background-color: var(--color-primary-dark);
 }
 
 /* ===== TABLET Y ESCRITORIO ===== */
@@ -164,7 +164,7 @@ function cerrarMenu() {
     gap: 2rem;
   }
 
-  .navbar__lista {
+  .navbar__list {
     flex-direction: row;
     gap: 1.5rem;
   }

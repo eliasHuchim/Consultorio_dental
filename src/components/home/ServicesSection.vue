@@ -1,17 +1,14 @@
 <script setup>
 import ServiceCard from '../ui/ServiceCard.vue'
+import SectionHeader from '../ui/SectionHeader.vue'
 import { services } from '../../data/services.js'
 </script>
 
 <template>
   <section class="services">
     <div class="services__container">
-      <header class="services__header">
-        <h2 class="services__title">Nuestros servicios</h2>
-        <p class="services__subtitle">
-          Tratamientos completos para cuidar tu salud bucal en cada etapa de tu vida.
-        </p>
-      </header>
+        <SectionHeader title="Nuestros servicios"
+            subtitle="Ofrecemos una amplia gama de servicios dentales para cuidar tu sonrisa." />
 
       <div class="services__grid">
         <ServiceCard
@@ -36,22 +33,6 @@ import { services } from '../../data/services.js'
 .services__container {
   max-width: 1200px;
   margin: 0 auto;
-}
-
-.services__header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.services__title {
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  color: var(--color-primary);
-}
-
-.services__subtitle {
-  max-width: 50ch;
-  margin: 0.5rem auto 0;
-  color: #64748b;
 }
 
 .services__grid {

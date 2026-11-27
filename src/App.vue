@@ -4,8 +4,7 @@ import HeroCarousel from './components/home/HeroCarousel.vue'
 import ContactLinks from './components/home/ContactLinks.vue'
 import ServicesSection from './components/home/ServicesSection.vue'
 
-// Los valores se quedan en español porque son los id que aparecen en la URL (#servicios)
-const sections = ['nosotros',]
+const sections = ['nosotros', 'formulario']
 </script>
 
 <template>

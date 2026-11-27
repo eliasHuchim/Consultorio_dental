@@ -7,7 +7,7 @@ const links = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Servicios', href: '#servicios' },
   { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Contacto', href: '#contacto' },
+
 ]
 
 function toggleMenu() {
@@ -50,7 +50,7 @@ function closeMenu() {
           </li>
         </ul>
 
-        <a href="#contacto" class="navbar__cta" @click="closeMenu">
+        <a href="#formulario" class="navbar__cta" @click="closeMenu">
           Agenda tu cita
         </a>
       </nav>
@@ -59,6 +59,7 @@ function closeMenu() {
 </template>
 
 <style scoped>
+
 /* estilo movil */
 .navbar {
   position: sticky;

@@ -1,14 +1,14 @@
 <script setup>
 import LinkButton from '../ui/LinkButton.vue'
+import SectionHeader from '../ui/SectionHeader.vue'
 import { contactLinks } from '../../data/links.js'
 </script>
 
 <template>
   <section class="contact-links">
     <div class="contact-links__container">
-      <h2 class="contact-links__title">Contáctanos</h2>
-      <p class="contact-links__subtitle">Agenda tu cita o síguenos en nuestras redes.</p>
-
+      <SectionHeader title="Contáctanos"
+        subtitle="Agenda tu cita o síguenos en nuestras redes." />
       <div class="contact-links__list">
         <LinkButton
           v-for="link in contactLinks"
@@ -33,16 +33,6 @@ import { contactLinks } from '../../data/links.js'
   max-width: 1200px;
   margin: 0 auto;
   text-align: center;
-}
-
-.contact-links__title {
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  color: var(--color-primary);
-}
-
-.contact-links__subtitle {
-  margin: 0.5rem 0 2rem;
-  color: #64748b;
 }
 
 .contact-links__list {

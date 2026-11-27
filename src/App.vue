@@ -2,9 +2,10 @@
 import AppNavbar from './components/layout/AppNavbar.vue'
 import HeroCarousel from './components/home/HeroCarousel.vue'
 import ContactLinks from './components/home/ContactLinks.vue'
+import ServicesSection from './components/home/ServicesSection.vue'
 
 // Los valores se quedan en español porque son los id que aparecen en la URL (#servicios)
-const sections = ['servicios', 'nosotros', 'contacto']
+const sections = ['nosotros',]
 </script>
 
 <template>
@@ -13,6 +14,7 @@ const sections = ['servicios', 'nosotros', 'contacto']
   <main>
     <HeroCarousel id="inicio" />
     <ContactLinks />
+    <ServicesSection id="servicios" />
 
     <section
       v-for="section in sections"

@@ -1,6 +1,7 @@
 <script setup>
 import AppNavbar from './components/layout/AppNavbar.vue'
-import HeroCarousel from './components/home/HeroCarousel.vue' 
+import HeroCarousel from './components/home/HeroCarousel.vue'
+import LinksContact from './components/home/LinksContact.vue'
 
 const secciones = ['servicios', 'nosotros', 'contacto']
 </script>
@@ -11,6 +12,7 @@ const secciones = ['servicios', 'nosotros', 'contacto']
 
   <main>
     <HeroCarousel id="inicio" />
+  <LinksContact />
     <section
       v-for="seccion in secciones"
       :key="seccion"

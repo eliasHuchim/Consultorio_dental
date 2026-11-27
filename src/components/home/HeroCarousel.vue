@@ -1,8 +1,14 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { banners } from '../../data/banners.js'
 
+const AUTOPLAY_DELAY = 5000 // 5 segundos
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const currentIndex = ref(0)
+
+let timerId = null
+let isPaused = false
 
 function next() {
   currentIndex.value = (currentIndex.value + 1) % banners.length
@@ -15,18 +21,37 @@ function prev() {
 function goTo(index) {
   currentIndex.value = index
 }
+
+// se encarga de programar el cambio de imafen automáticamente
+function scheduleNext() {
+  clearTimeout(timerId)
+  if (isPaused || prefersReducedMotion) return
+  timerId = setTimeout(next, AUTOPLAY_DELAY)
+}
+
+function pause() {
+  isPaused = true
+  clearTimeout(timerId)
+}
+
+function resume() {
+  isPaused = false
+  scheduleNext()
+}
+
+// Cada vez que cambia la imagen la cuenta empieza de nuevo
+watch(currentIndex, scheduleNext)
+
+onMounted(scheduleNext)
+onUnmounted(() => clearTimeout(timerId))
 </script>
 
 <template>
-  <section class="carousel" aria-roledescription="carrusel" aria-label="Presentación del consultorio">
+  <section class="carousel" aria-roledescription="carrusel" aria-label="Presentación del consultorio" @mouseenter="pause"
+    @mouseleave="resume">
     <div class="carousel__track">
-      <article
-        v-for="(banner, index) in banners"
-        :key="banner.id"
-        class="carousel__slide"
-        :class="{ 'carousel__slide--active': index === currentIndex }"
-        :aria-hidden="index !== currentIndex"
-      >
+      <article v-for="(banner, index) in banners" :key="banner.id" class="carousel__slide"
+        :class="{ 'carousel__slide--active': index === currentIndex }" :aria-hidden="index !== currentIndex">
         <img :src="banner.image" :alt="banner.alt" class="carousel__image" />
 
         <div class="carousel__content">
@@ -36,31 +61,16 @@ function goTo(index) {
       </article>
     </div>
 
-    <button
-      type="button"
-      class="carousel__arrow carousel__arrow--prev"
-      aria-label="Imagen anterior"
-      @click="prev"
-    >‹</button>
+    <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="Imagen anterior"
+      @click="prev">‹</button>
 
-    <button
-      type="button"
-      class="carousel__arrow carousel__arrow--next"
-      aria-label="Imagen siguiente"
-      @click="next"
-    >›</button>
+    <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="Imagen siguiente"
+      @click="next">›</button>
 
     <div class="carousel__indicators">
-      <button
-        v-for="(banner, index) in banners"
-        :key="banner.id"
-        type="button"
-        class="carousel__dot"
-        :class="{ 'carousel__dot--active': index === currentIndex }"
-        :aria-label="`Ir a la imagen ${index + 1}`"
-        :aria-current="index === currentIndex"
-        @click="goTo(index)"
-      ></button>
+      <button v-for="(banner, index) in banners" :key="banner.id" type="button" class="carousel__dot"
+        :class="{ 'carousel__dot--active': index === currentIndex }" :aria-label="`Ir a la imagen ${index + 1}`"
+        :aria-current="index === currentIndex" @click="goTo(index)"></button>
     </div>
   </section>
 </template>
@@ -77,6 +87,7 @@ function goTo(index) {
   position: relative;
   aspect-ratio: 4 / 3;
   width: 100%;
+  max-height: 80vh;
 }
 
 .carousel__slide {
@@ -185,7 +196,7 @@ function goTo(index) {
   }
 }
 
-/* para escritorios grandes (pantallas grandes) */
+/* para escritorios grandes (pantallas grandes pues) */
 @media (min-width: 1200px) {
   .carousel__track {
     aspect-ratio: 21 / 9;

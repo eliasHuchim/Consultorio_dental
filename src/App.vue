@@ -3,8 +3,9 @@ import AppNavbar from './components/layout/AppNavbar.vue'
 import HeroCarousel from './components/home/HeroCarousel.vue'
 import ContactLinks from './components/home/ContactLinks.vue'
 import ServicesSection from './components/home/ServicesSection.vue'
+import AboutSection from './components/home/AboutSection.vue'
 
-const sections = ['nosotros', 'formulario']
+const sections = ['formulario']
 </script>
 
 <template>
@@ -14,6 +15,7 @@ const sections = ['nosotros', 'formulario']
     <HeroCarousel id="inicio" />
     <ContactLinks />
     <ServicesSection id="servicios" />
+    <AboutSection id="nosotros" />
 
     <section
       v-for="section in sections"

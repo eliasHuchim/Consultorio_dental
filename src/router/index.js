@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import { clinicInfo } from '../data/clinic.js'
 
 const routes = [
   {
@@ -46,7 +47,7 @@ const router = createRouter({
 
 // Después de cada navegación cambiar el título de la pestaña donde esta
 router.afterEach((to) => {
-  document.title = `${to.meta.title} | Consultorio Dental`
+  document.title = `${to.meta.title} | ${clinicInfo.name}`
 })
 
 export default router

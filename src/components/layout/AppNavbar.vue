@@ -1,10 +1,9 @@
 <script setup>
 import { ref } from 'vue'
 import { navLinks } from '../../data/navigation.js'
+import { clinicInfo, whatsappUrl } from '../../data/clinic.js'
 
 const isMenuOpen = ref(false)
-
-
 
 function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value
@@ -18,7 +17,7 @@ function closeMenu() {
 <template>
   <header class="navbar">
     <div class="navbar__container">
-      <RouterLink to="/" class="navbar__brand" @click="closeMenu">Consultorio Dental</RouterLink>
+      <RouterLink to="/" class="navbar__brand" @click="closeMenu">{{ clinicInfo.name }}</RouterLink>
 
       <button type="button" class="navbar__toggle" :aria-expanded="isMenuOpen" aria-controls="main-menu"
         :aria-label="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'" @click="toggleMenu">
@@ -36,9 +35,10 @@ function closeMenu() {
           </li>
         </ul>
 
-        <RouterLink to="/citas" class="navbar__cta" @click="closeMenu">
+        <!-- Sitio externo (WhatsApp): por eso es <a> y no RouterLink -->
+        <a :href="whatsappUrl" class="navbar__cta" target="_blank" rel="noopener noreferrer" @click="closeMenu">
           Agenda tu cita
-        </RouterLink>
+        </a>
       </nav>
     </div>
   </header>

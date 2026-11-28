@@ -8,7 +8,7 @@ import { services } from '../../data/services.js'
   <section class="services">
     <div class="services__container">
         <SectionHeader title="Nuestros servicios"
-            subtitle="Ofrecemos una amplia gama de servicios dentales para cuidar tu sonrisa." />
+            subtitle="Contamos con atención especializada mediante profesionales de distintas áreas de la odontología." />
 
       <div class="services__grid">
         <ServiceCard

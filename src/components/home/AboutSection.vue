@@ -1,14 +1,16 @@
 <script setup>
 import SectionHeader from '../ui/SectionHeader.vue'
 import clinicImage from '../../assets/about/staff.jpg'
+import { clinicInfo } from '../../data/clinic.js'
+import { services } from '../../data/services.js'
 
-const FOUNDED_YEAR = 2027
-const yearsOfExperience = new Date().getFullYear() - FOUNDED_YEAR
+const { doctor } = clinicInfo
 
+// Solo datos reales: el número de servicios se calcula solo desde services.js
 const stats = [
-  { id: 'years', value: `+${yearsOfExperience}`, label: 'Años de experiencia' },
-  { id: 'patients', value: '+1', label: 'Pacientes atendidos' },
-  { id: 'specialists', value: '0', label: 'Especialistas' },
+  { id: 'services', value: services.length, label: 'Servicios odontológicos' },
+  { id: 'days', value: 6, label: 'Días de atención a la semana' },
+  { id: 'university', value: 'UADY', label: 'Formación profesional' },
 ]
 </script>
 
@@ -17,19 +19,30 @@ const stats = [
     <div class="about__container">
       <SectionHeader
         title="Sobre nosotros"
-        subtitle="informacion "
+        subtitle="Atención odontológica profesional, personalizada y de calidad."
       />
 
       <div class="about__content">
-        <img :src="clinicImage" alt="foto1" class="about__image" />
+        <img :src="clinicImage" alt="Dentista realizando una revisión dental a un paciente" class="about__image" />
 
         <div class="about__text">
-          <h3 class="about__heading">aqui va los años que opera {{ FOUNDED_YEAR }}</h3>
+          <h3 class="about__heading">{{ clinicInfo.slogan }}</h3>
           <p class="about__paragraph">
-            informacion de la clinica
+            En {{ clinicInfo.name }} nos enfocamos en brindar atención odontológica profesional,
+            personalizada y de calidad, procurando siempre el bienestar y la salud bucal de nuestros
+            pacientes. Ofrecemos tratamientos adecuados a las necesidades de cada persona, mediante una
+            atención amable, responsable y basada en criterios clínicos.
           </p>
           <p class="about__paragraph">
-            informacion de la clinica
+            Creemos que una buena salud bucal es fundamental para la calidad de vida. Por eso trabajamos
+            para que cada paciente se sienta en confianza, reciba información clara sobre sus
+            tratamientos y tenga una experiencia agradable durante su atención.
+          </p>
+
+          <p class="about__doctor">
+            <strong>{{ doctor.name }}</strong>
+            <span>{{ doctor.profession }} · {{ doctor.university }}</span>
+            <span>Cédula profesional: {{ doctor.license }}</span>
           </p>
 
           <ul class="about__stats">
@@ -82,6 +95,19 @@ const stats = [
 
 .about__paragraph {
   color: #475569;
+}
+
+.about__doctor {
+  display: flex;
+  flex-direction: column;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-primary);
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.about__doctor strong {
+  color: var(--color-text);
 }
 
 .about__stats {

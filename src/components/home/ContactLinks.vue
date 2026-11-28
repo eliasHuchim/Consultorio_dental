@@ -8,7 +8,7 @@ import { contactLinks } from '../../data/links.js'
   <section class="contact-links">
     <div class="contact-links__container">
       <SectionHeader title="Contáctanos"
-        subtitle="Agenda tu cita o síguenos en nuestras redes." />
+        subtitle="Agenda tu valoración y permítenos acompañarte en el cuidado de tu salud bucal." />
       <div class="contact-links__list">
         <LinkButton
           v-for="link in contactLinks"

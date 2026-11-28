@@ -1,4 +1,4 @@
-// Mientras no tengas los enlaces reales, usa '#'
+// no tengo los datos asi que se usan estos
 export const contactLinks = [
   {
     id: 'whatsapp',

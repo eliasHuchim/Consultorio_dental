@@ -18,44 +18,33 @@ function closeMenu() {
 <template>
   <header class="navbar">
     <div class="navbar__container">
-      <a href="#inicio" class="navbar__brand">Consultorio Dental</a>
+      <RouterLink to="/" class="navbar__brand" @click="closeMenu">Consultorio Dental</RouterLink>
 
-      <button
-        type="button"
-        class="navbar__toggle"
-        :aria-expanded="isMenuOpen"
-        aria-controls="main-menu"
-        :aria-label="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
-        @click="toggleMenu"
-      >
+      <button type="button" class="navbar__toggle" :aria-expanded="isMenuOpen" aria-controls="main-menu"
+        :aria-label="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'" @click="toggleMenu">
         <span class="navbar__bar"></span>
         <span class="navbar__bar"></span>
         <span class="navbar__bar"></span>
       </button>
 
-      <nav
-        id="main-menu"
-        class="navbar__menu"
-        :class="{ 'navbar__menu--open': isMenuOpen }"
-      >
+      <nav id="main-menu" class="navbar__menu" :class="{ 'navbar__menu--open': isMenuOpen }">
         <ul class="navbar__list">
-          <li v-for="link in navLinks" :key="link.href">
-            <a :href="link.href" class="navbar__link" @click="closeMenu">
+          <li v-for="link in navLinks" :key="link.to">
+            <RouterLink :to="link.to" class="navbar__link" @click="closeMenu">
               {{ link.label }}
-            </a>
+            </RouterLink>
           </li>
         </ul>
 
-        <a href="#formulario" class="navbar__cta" @click="closeMenu">
+        <RouterLink to="/citas" class="navbar__cta" @click="closeMenu">
           Agenda tu cita
-        </a>
+        </RouterLink>
       </nav>
     </div>
   </header>
 </template>
 
 <style scoped>
-
 /* estilo movil */
 .navbar {
   position: sticky;
@@ -131,6 +120,11 @@ function closeMenu() {
   color: var(--color-primary);
 }
 
+.navbar__link.router-link-exact-active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
 .navbar__cta {
   padding: 0.75rem 1.25rem;
   background-color: var(--color-primary);
@@ -146,7 +140,7 @@ function closeMenu() {
   background-color: var(--color-primary-dark);
 }
 
-/* ===== TABLET Y ESCRITORIO ===== */
+/* aqui para abajo es para tablets y pc*/
 @media (min-width: 768px) {
   .navbar__toggle {
     display: none;

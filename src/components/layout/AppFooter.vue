@@ -13,18 +13,13 @@ const currentYear = new Date().getFullYear()
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__brand">
-        <a href="#inicio" class="footer__logo">{{ clinicInfo.name }}</a>
+        <RouterLink to="/" class="footer__logo">{{ clinicInfo.name }}</RouterLink>
         <p class="footer__description">{{ clinicInfo.description }}</p>
 
         <ul class="footer__social">
           <li v-for="link in socialLinks" :key="link.id">
-            <a
-              :href="link.url"
-              class="footer__social-link"
-              :aria-label="link.label"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a :href="link.url" class="footer__social-link" :aria-label="link.label" target="_blank"
+              rel="noopener noreferrer">
               <Icon :icon="link.icon" />
             </a>
           </li>
@@ -34,8 +29,8 @@ const currentYear = new Date().getFullYear()
       <nav class="footer__column" aria-label="Navegación del pie de página">
         <h3 class="footer__heading">Navegación</h3>
         <ul class="footer__list">
-          <li v-for="link in navLinks" :key="link.href">
-            <a :href="link.href" class="footer__link">{{ link.label }}</a>
+          <li v-for="link in navLinks" :key="link.to">
+            <RouterLink :to="link.to" class="footer__link">{{ link.label }}</RouterLink>
           </li>
         </ul>
       </nav>

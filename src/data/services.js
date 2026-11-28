@@ -10,7 +10,7 @@ export const services = [
     icon: 'mdi:emoticon-happy-outline',
     title: 'titulo',
     description: '#',
-    featured: true,
+    featured: false,
   },
   {
     id: 'whitening',
@@ -20,9 +20,10 @@ export const services = [
   },
   {
     id: 'implants',
-    icon: 'mdi:tooth',
+    icon: 'mdi:tooth-outline',
     title: 'titulo',
     description: '#',
+    featured: true,
   },
   {
     id: 'endodontics',

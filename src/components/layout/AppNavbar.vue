@@ -1,14 +1,10 @@
 <script setup>
 import { ref } from 'vue'
+import { navLinks } from '../../data/navigation.js'
 
 const isMenuOpen = ref(false)
 
-const links = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Nosotros', href: '#nosotros' },
 
-]
 
 function toggleMenu() {
   isMenuOpen.value = !isMenuOpen.value
@@ -43,7 +39,7 @@ function closeMenu() {
         :class="{ 'navbar__menu--open': isMenuOpen }"
       >
         <ul class="navbar__list">
-          <li v-for="link in links" :key="link.href">
+          <li v-for="link in navLinks" :key="link.href">
             <a :href="link.href" class="navbar__link" @click="closeMenu">
               {{ link.label }}
             </a>

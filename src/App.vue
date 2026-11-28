@@ -4,6 +4,7 @@ import HeroCarousel from './components/home/HeroCarousel.vue'
 import ContactLinks from './components/home/ContactLinks.vue'
 import ServicesSection from './components/home/ServicesSection.vue'
 import AboutSection from './components/home/AboutSection.vue'
+import AppFooter from './components/layout/AppFooter.vue'
 
 const sections = ['formulario']
 </script>
@@ -16,6 +17,7 @@ const sections = ['formulario']
     <ContactLinks />
     <ServicesSection id="servicios" />
     <AboutSection id="nosotros" />
+    
 
     <section
       v-for="section in sections"
@@ -26,6 +28,7 @@ const sections = ['formulario']
       <h2>{{ section }}</h2>
     </section>
   </main>
+  <AppFooter />
 </template>
 
 <style scoped>

@@ -52,7 +52,12 @@ onUnmounted(() => clearTimeout(timerId))
     <div class="carousel__track">
       <article v-for="(banner, index) in banners" :key="banner.id" class="carousel__slide"
         :class="{ 'carousel__slide--active': index === currentIndex }" :aria-hidden="index !== currentIndex">
-        <img :src="banner.image" :alt="banner.alt" class="carousel__image" />
+        <img
+          :src="banner.image"
+          :alt="banner.alt"
+          class="carousel__image"
+          :style="{ objectPosition: banner.position }"
+        />
 
         <div class="carousel__content">
           <h2 class="carousel__title">{{ banner.title }}</h2>
@@ -120,13 +125,16 @@ onUnmounted(() => clearTimeout(timerId))
 }
 
 .carousel__title {
+  max-width: 16ch;
   font-size: clamp(1.5rem, 5vw, 3rem);
   line-height: 1.2;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.5);
 }
 
 .carousel__text {
   font-size: clamp(1rem, 2.5vw, 1.25rem);
-  max-width: 40ch;
+  max-width: 36ch;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
 }
 
 /* Flechas del carrusel */
@@ -192,14 +200,41 @@ onUnmounted(() => clearTimeout(timerId))
   .carousel__content {
     justify-content: center;
     padding: 3rem 5rem;
-    background: linear-gradient(to right, rgb(0 0 0 / 0.65), transparent 70%);
+    background: linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.7) 0%,
+      rgb(0 0 0 / 0.45) 35%,
+      transparent 70%
+    );
   }
 }
 
-/* para escritorios grandes (pantallas grandes pues) */
-@media (min-width: 1200px) {
+/*
+  pc lo que cambio es que las fotos no se ven bien en pc pero si en celular asi que se puso donde esta el texto un fondo
+*/
+@media (min-width: 1024px) {
   .carousel__track {
-    aspect-ratio: 21 / 9;
+    aspect-ratio: auto;
+    height: clamp(420px, 70vh, 680px);
+    max-height: none;
+  }
+
+  .carousel__image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+  }
+
+  .carousel__content {
+    right: auto;
+    width: 40%;
+    padding: 3rem 3rem 3rem 5rem;
+    background: var(--color-primary-dark);
+  }
+  .carousel__title,
+  .carousel__text {
+    text-shadow: none;
   }
 }
 </style>

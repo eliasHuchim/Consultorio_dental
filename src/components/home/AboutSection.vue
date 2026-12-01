@@ -6,7 +6,6 @@ import { services } from '../../data/services.js'
 
 const { doctor } = clinicInfo
 
-// Solo datos reales: el número de servicios se calcula solo desde services.js
 const stats = [
   { id: 'services', value: services.length, label: 'Servicios odontológicos' },
   { id: 'days', value: 6, label: 'Días de atención a la semana' },
@@ -23,7 +22,7 @@ const stats = [
       />
 
       <div class="about__content">
-        <img :src="clinicImage" alt="Dentista realizando una revisión dental a un paciente" class="about__image" />
+        <img :src="clinicImage" alt="Dentista de Dent-All sonriendo junto a una paciente en el sillón dental" class="about__image" />
 
         <div class="about__text">
           <h3 class="about__heading">{{ clinicInfo.slogan }}</h3>
@@ -79,6 +78,7 @@ const stats = [
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: center 20%;
   border-radius: 1rem;
   box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
 }

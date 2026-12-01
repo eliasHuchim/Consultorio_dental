@@ -6,22 +6,26 @@ export const banners = [
   {
     id: 1,
     image: banner1,
-    alt: 'Dentista conversando con una paciente sonriente en el sillón dental',
+    alt: 'Dentista de Dent-All ajustando la lámpara junto a una paciente en el sillón dental',
     title: 'Tu salud bucal, nuestra prioridad',
     text: 'Atención odontológica profesional, personalizada y de calidad en Cozumel.',
+    position: 'center 35%',
   },
   {
     id: 2,
     image: banner2,
-    alt: 'Dentista explicando una radiografía dental a una paciente',
+    alt: 'Dentista de Dent-All revisando la boca de una paciente',
     title: 'Tratamientos a tu medida',
     text: 'Te explicamos cada tratamiento con claridad para que decidas con confianza.',
+
+    position: 'right 30%',
   },
   {
     id: 3,
     image: banner3,
-    alt: 'Consultorio dental equipado con sillón y lámpara',
+    alt: 'Sillón dental y equipo del consultorio Dent-All',
     title: 'Agenda tu valoración',
     text: 'Permítenos acompañarte en el cuidado de tu sonrisa.',
+    position: 'center 60%',
   },
 ]

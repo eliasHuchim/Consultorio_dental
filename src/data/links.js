@@ -25,7 +25,7 @@ export const contactLinks = [
   {
     id: 'location',
     label: 'Ubicación',
-    url: 'https://maps.app.goo.gl/bZtWDbRm7TaLqaFqQ5',
+    url: 'https://www.google.com/maps?q=Dent-All+consultorio+dental,+100+Avenida+Sur+269,+Juan+Bautista+de+La+Vega,+77645+Cozumel,+Q.R.&ftid=0x8f4e590047f63c33:0x7982a46342d934f4',
     icon: 'fa6-solid:location-dot',
     color: '#0e7490',
   },
